@@ -20,6 +20,12 @@ import { join } from "node:path";
 const PITCH =
   "Inkbound: you are a cartographer whose maps rewrite the world — erase a mountain, and the mountain forgets it was ever there.";
 
+// The gate is strict: entry.txt must be 1–140 characters of UTF-8 text,
+// so fail loudly here rather than shipping an invalid entry.
+if (PITCH.length === 0 || PITCH.length > 140) {
+  throw new Error(`pitch must be 1–140 characters, got ${PITCH.length}`);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), PITCH, "utf8");
